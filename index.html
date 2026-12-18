@@ -75,6 +75,8 @@ h2{font-size:28px;margin-bottom:8px}
 .prods{display:grid;gap:6px}
 .pl{font-size:12px;color:var(--muted)}
 .prod{display:flex;justify-content:space-between;gap:8px;font-size:13px;text-decoration:none;background:#fbf5ef;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.prod small{display:block;font-size:11px;color:var(--muted)}
+.prod{align-items:center}
 .prod:hover{border-color:var(--accent)}
 .prod span{color:var(--accent);font-size:12px;white-space:nowrap}
 .fit{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
@@ -159,7 +161,7 @@ const SEASONS = {
     desc:'맑고 화사한 노란 기가 도는 피부. 생기 있고 투명한 컬러가 얼굴을 환하게 밝혀줘요.',
     palette:['#ffb88c','#ffd27a','#f58d73','#c8d96f','#ffc4b0'],
     picks:[
-      {n:'애프리콧 브라운', c:['#d9a066','#f0c58f','#8c5a2b'], prods:[{b:'OLENS',n:'Glowy Natural Mocha Brown'}], tags:['웜브라운','13.0mm','자연스러운 글램'], d:'노란 기가 도는 밝은 브라운으로 맑은 피부 톤과 찰떡. 눈동자가 투명하게 빛나 보여요.', fit:96},
+      {n:'애프리콧 브라운', c:['#d9a066','#f0c58f','#8c5a2b'], prods:[{b:'OLENS',n:'Glowy Natural Mocha Brown',u:'https://www.olensglobal.com/products',lbl:'공식몰 전체 제품에서 찾기'}], tags:['웜브라운','13.0mm','자연스러운 글램'], d:'노란 기가 도는 밝은 브라운으로 맑은 피부 톤과 찰떡. 눈동자가 투명하게 빛나 보여요.', fit:96},
       {n:'허니 헤이즐', c:['#b98a4a','#dcb978','#6f4a1f'], tags:['헤이즐','13.2mm','촉촉한 눈빛'], d:'꿀을 머금은 듯한 헤이즐 컬러. 사진에서도 따뜻하고 부드러운 인상을 줘요.', fit:92},
       {n:'피치 베이지', c:['#c9a078','#ecd0b0','#8d6a4a'], tags:['라이트 베이지','13.3mm','화사함'], d:'은은한 복숭아빛이 섞인 베이지로, 메이크업이 가벼운 날에 특히 예뻐요.', fit:88}
     ],
@@ -172,9 +174,9 @@ const SEASONS = {
     desc:'부드럽고 은은한 푸른 기의 피부. 채도가 낮은 뮤트한 컬러가 우아하게 어울려요.',
     palette:['#c8b6e2','#f0b6c8','#a9c5e8','#d7c3d5','#8fa6c9'],
     picks:[
-      {n:'애쉬 그레이', c:['#9aa3ad','#cfd5db','#5d6671'], prods:[{b:'OLENS',n:'Ocean Velvet Grey'},{b:'OLENS',n:'Real Ring Gray'}], tags:['그레이','13.0mm','시크 무드'], d:'푸른 기가 도는 쿨 그레이로 흰 피부를 더 투명하게. 차분하고 세련된 느낌이에요.', fit:96},
+      {n:'애쉬 그레이', c:['#9aa3ad','#cfd5db','#5d6671'], prods:[{b:'OLENS',n:'Ocean Velvet Gray',u:'https://www.olensglobal.com/product/1300',sp:'DIA 14.2 · G.DIA 13.0mm'},{b:'OLENS',n:'Real Ring 1Day Gray',u:'https://www.olensglobal.com/product/1183'}], tags:['그레이','13.0mm','시크 무드'], d:'푸른 기가 도는 쿨 그레이로 흰 피부를 더 투명하게. 차분하고 세련된 느낌이에요.', fit:96},
       {n:'로즈 브라운', c:['#a47b72','#d3aaa0','#5a3b36'], tags:['로즈브라운','13.2mm','은은한 분위기'], d:'붉은 기가 살짝 섞인 로즈 브라운. 러블리하면서 과하지 않은 눈빛을 만들어요.', fit:93},
-      {n:'라벤더 모카', c:['#8d7a92','#bba9c2','#4a3d52'], prods:[{b:'Hapa Kristin',n:'Dolly Kristin 1Day Lavender'}], tags:['뮤트 퍼플','13.3mm','몽환적'], d:'은은한 라벤더가 감도는 모카 톤. 핑크 메이크업과 함께하면 인형 같은 무드가 돼요.', fit:89}
+      {n:'라벤더 모카', c:['#8d7a92','#bba9c2','#4a3d52'], prods:[{b:'Hapa Kristin',n:'Dolly Kristin 1Day Lavender',u:'https://hapakristin.com/collections/dolly-series',lbl:'Dolly Kristin 시리즈 보기'}], tags:['뮤트 퍼플','13.3mm','몽환적'], d:'은은한 라벤더가 감도는 모카 톤. 핑크 메이크업과 함께하면 인형 같은 무드가 돼요.', fit:89}
     ],
     avoid:['노란 기 강한 골드 브라운','채도 높은 오렌지·올리브','지나치게 큰 착색 직경'],
     tips:['로즈핑크·라벤더 립과 조합','착색 직경 12.5mm 안팎 추천','실버 펄 섀도와 잘 어울림'],
@@ -185,8 +187,8 @@ const SEASONS = {
     desc:'깊고 차분한 황금빛 피부. 채도 낮고 농도 짙은 어스 컬러가 고급스러워 보여요.',
     palette:['#b5651d','#8a6d3b','#a0522d','#6b7a3a','#d1a054'],
     picks:[
-      {n:'초코 브라운', c:['#6e4a2e','#9a6e45','#2e1c10'], prods:[{b:'Hapa Kristin',n:'Dolly Kristin Choco'},{b:'OLENS',n:'Vivi Ring 1Day Choco'}], tags:['다크초코','13.0mm','깊은 눈매'], d:'깊고 진한 초콜릿 컬러로 눈동자가 또렷하게 보이며 성숙한 무드를 줘요.', fit:97},
-      {n:'올리브 카키', c:['#7a7a42','#a7a463','#3d3d1e'], prods:[{b:'OLENS',n:'Scandi Olive'},{b:'Hapa Kristin',n:'Secretive Kristin Olive'}], tags:['올리브','13.2mm','트렌디'], d:'녹색 기가 감도는 올리브가 가을 웜 피부와 어우러져 이국적인 분위기를 연출해요.', fit:91},
+      {n:'초코 브라운', c:['#6e4a2e','#9a6e45','#2e1c10'], prods:[{b:'Hapa Kristin',n:'Dolly Kristin Choco',u:'https://hapakristin.com/products/h79573j1',sp:'DIA 14.2 · G.DIA 13.6mm'},{b:'OLENS',n:'ViVi Ring 1Day Choco',u:'https://www.olensglobal.com/product/571'}], tags:['다크초코','13.0mm','깊은 눈매'], d:'깊고 진한 초콜릿 컬러로 눈동자가 또렷하게 보이며 성숙한 무드를 줘요.', fit:97},
+      {n:'올리브 카키', c:['#7a7a42','#a7a463','#3d3d1e'], prods:[{b:'OLENS',n:'Scandi Olive',u:'https://www.olensglobal.com/product/572',sp:'DIA 14.2 · G.DIA 11.9mm'},{b:'Hapa Kristin',n:'Secretive Kristin Plus 1Day Olive',u:'https://hapakristin.com/collections/secretive-kristin-1day-restocked',lbl:'Secretive Kristin 1Day 보기'}], tags:['올리브','13.2mm','트렌디'], d:'녹색 기가 감도는 올리브가 가을 웜 피부와 어우러져 이국적인 분위기를 연출해요.', fit:91},
       {n:'카퍼 골드', c:['#a8692f','#d6955a','#5c3512'], tags:['구리빛','13.4mm','글로시'], d:'구리빛으로 반짝이는 컬러. 브라운 스모키 메이크업과 최고의 궁합이에요.', fit:89}
     ],
     avoid:['차가운 블루·실버 그레이','채도 높은 형광 컬러','너무 밝은 핑크 계열'],
@@ -199,7 +201,7 @@ const SEASONS = {
     palette:['#1c2a5e','#c2185b','#6a1b9a','#0d47a1','#eceff1'],
     picks:[
       {n:'블랙 오닉스', c:['#2a2a2e','#55555c','#000000'], tags:['블랙','13.0mm','또렷한 대비'], d:'진한 블랙 컬러로 선명한 이목구비를 강조. 가장 클래식한 겨울 쿨 선택지예요.', fit:97},
-      {n:'쿨 그레이 블루', c:['#6f86a3','#a9bbd1','#2c3b52'], prods:[{b:'Hapa Kristin',n:'Sapphire Gray'},{b:'OLENS',n:'Ocean Velvet Grey'}], tags:['블루그레이','13.3mm','시원한 인상'], d:'푸른빛이 감도는 그레이 블루. 투명한 피부와 만나 도회적인 무드를 만들어요.', fit:93},
+      {n:'쿨 그레이 블루', c:['#6f86a3','#a9bbd1','#2c3b52'], prods:[{b:'Hapa Kristin',n:'Sapphire Gray',u:'https://hapakristin.com/collections/all-1',lbl:'공식몰 전체 제품에서 찾기'},{b:'OLENS',n:'Ocean Velvet Gray',u:'https://www.olensglobal.com/product/1300',sp:'DIA 14.2 · G.DIA 13.0mm'}], tags:['블루그레이','13.3mm','시원한 인상'], d:'푸른빛이 감도는 그레이 블루. 투명한 피부와 만나 도회적인 무드를 만들어요.', fit:93},
       {n:'플럼 퍼플', c:['#6b3f7a','#9c6fae','#2f1a38'], tags:['바이올렛','13.4mm','포인트'], d:'깊은 자두빛 보라로 개성 있는 룩 완성. 버건디·와인 립과 함께 쓰면 매력적이에요.', fit:90}
     ],
     avoid:['노란 기 도는 브라운·카키','탁하고 흐린 뮤트 컬러','오렌지·골드 계열'],
@@ -313,7 +315,7 @@ function showResult(key){
         <div class="rank">TOP ${i+1}</div>
         <div class="top">${irisHTML(p.c,96)}<div><h3>${p.n}</h3><div class="chips">${p.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div></div></div>
         <p>${p.d}</p>
-        ${p.prods?`<div class="prods"><div class="pl">추천 제품 예시</div>${p.prods.map(x=>`<a class="prod" target="_blank" rel="noopener" href="https://search.shopping.naver.com/search/all?query=${encodeURIComponent(x.b+' '+x.n)}"><b>${x.b}</b> ${x.n}<span>검색 ↗</span></a>`).join('')}</div>`:`<div class="prods"><div class="pl">비슷한 톤으로 "${p.n}" 키워드로 검색해보세요</div></div>`}
+        ${p.prods?`<div class="prods"><div class="pl">추천 제품 예시</div>${p.prods.map(x=>`<a class="prod" target="_blank" rel="noopener" href="${x.u}"><div><b>${x.b}</b> ${x.n}${x.sp?`<small>공식 스펙 ${x.sp}</small>`:''}</div><span>${x.lbl||'공식몰 실사 보기'} ↗</span></a>`).join('')}</div>`:`<div class="prods"><div class="pl">비슷한 톤으로 "${p.n}" 키워드로 검색해보세요</div></div>`}
         <div class="fit"><span>어울림 ${p.fit}%</span><div class="meter"><i style="width:${p.fit}%"></i></div></div>
       </div>`).join('')}
     </div>
